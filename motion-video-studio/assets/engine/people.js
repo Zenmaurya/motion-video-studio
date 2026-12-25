@@ -17,7 +17,7 @@ draw(p,pos,o={}){const{t=0,face={},th=0,flip=1,line=C.k}=o,S=this.sc;const c=Mat
  const T=(u,v)=>{const f=cl(v),a=1-f,bx=hip[0]*a*a+2*mid[0]*a*f+nk[0]*f*f,by=hip[1]*a*a+2*mid[1]*a*f+nk[1]*f*f+(v>1?(v-1)*sp:v<0?v*sp:0),an=mix(p.tilt,p.lean*.6+p.sh,sm(v));return[bx+u*Math.cos(an),by-u*Math.sin(an)]};
  const L=this.top,G=this.leg;
  // back hair
- const hc=[nk[0]+Math.sin(p.lean*.7+p.hr*.7)*.2,nk[1]+.205],ha=p.hr+p.lean*.3,hs=.112;
+ const hc=[nk[0]+Math.sin(p.lean*.7+p.hr*.7)*.2,nk[1]+.093+.112*(this.big||1)],ha=p.hr+p.lean*.3,hs=.112*(this.big||1),WD=this.build||1;
  const hm=(x,y)=>{const a=-ha;return[hc[0]+hs*(x*Math.cos(a)-y*Math.sin(a)),hc[1]+hs*(x*Math.sin(a)+y*Math.cos(a))]};const hM=(f)=>{const o1=M,o2=MS;M=q=>o1(hm(q[0],q[1]));MS=o2*hs;f();M=o1;MS=o2};
  const sway=Math.sin(t*Math.PI*2-.9)*.22-p.lean*1.5-p.hr;
  if(this.bag&&this.bag!='jhola')blob([T(-.17,.98),T(.17,.98),T(.23,.6),T(.21,.1),T(-.21,.1),T(-.23,.6)],this.bag,line,.007);
@@ -25,7 +25,7 @@ draw(p,pos,o={}){const{t=0,face={},th=0,flip=1,line=C.k}=o,S=this.sc;const c=Mat
  // legs
  const feet=[[p.rfx,p.rfy,p.rfa,-1],[p.lfx,p.lfy,p.lfa,1]],kn=[];
  for(const[fx,fy,fa,sd]of feet){const h0=[hip[0]+sd*.088*Math.cos(p.tilt),hip[1]-sd*.088*Math.sin(p.tilt)-.02],[k,a]=ik(h0,[fx,fy+.085],.425,.415,[sd,.15]);kn.push(k);
-  const cL=limb(h0,k,a),wd=G.t=='wide'?itp([0,.45,1],[.098,.098,.135]):G.t=='slim'?itp([0,.5,1],[.09,.064,.05]):G.t=='cargo'?itp([0,.5,.9,1],[.1,.092,.085,.06]):itp([0,.5,1],[.095,.08,.078]);
+  const cL=limb(h0,k,a),w0=G.t=='wide'?itp([0,.45,1],[.098,.098,.135]):G.t=='slim'?itp([0,.5,1],[.09,.064,.05]):G.t=='cargo'?itp([0,.5,.9,1],[.1,.092,.085,.06]):itp([0,.5,1],[.095,.08,.078]),wd=u=>w0(u)*mix(1,WD,.7);
   const TT=tube(cL,wd);
   if(G.skin){const sk=tube(cL,itp([0,.5,.78,1],[.08,.056,.058,.034]));shp(sk.poly,K.skin,line,.005);within(sk.poly,()=>shp([...sk.c.map(q=>[q[0]+.018,q[1]]),...sk.R.slice().reverse().map(q=>[q[0]+.05,q[1]])],K.skd));const so=tube(cL.slice(-8),.043);shp(so.poly,C.w,line,.005);within(so.poly,()=>{ln([so.L[2],so.R[2]],C.r,.014);ln([so.L[4],so.R[4]],C.b,.012)})}
   this.shoe([a[0],a[1]],sd,fa,line);
@@ -37,7 +37,7 @@ draw(p,pos,o={}){const{t=0,face={},th=0,flip=1,line=C.k}=o,S=this.sc;const c=Mat
  // neck
  shp(tube([[nk[0],nk[1]-.06],[mix(nk[0],hc[0],.6),mix(nk[1],hc[1],.75)]],.043).poly,K.skd,line,.005);
  // torso
- const fem=this.fem,sw=fem?.165:.195,wa=fem?.118:.155,hw=L.long?.16:fem?.145:.165,hem=L.long?-.52:L.crop?.12:-.10;
+ const fem=this.fem,sw=(fem?.165:.195)*mix(1,WD,.6),wa=(fem?.118:.155)*WD,hw=(L.long?.16:fem?.145:.165)*WD,hem=L.long?-.52:L.crop?.12:-.10;
  let tor;if(L.long){const kx0=Math.min(kn[0][0],hip[0]-.1)-.09,kx1=Math.max(kn[1][0],hip[0]+.1)+.09;const hy=hip[1]-.33,wv=Math.sin(t*Math.PI*2)*.02;tor=[T(-.05,1.03),T(-sw,.95),T(-sw*.93,.72),T(-wa,.4),T(-hw,.08),[mix(kx0,hip[0]-.17,.3),hy+.02],[hip[0]-.05+wv,hy-.02],[hip[0]+.06+wv,hy+.005],[mix(kx1,hip[0]+.17,.3),hy+.02],T(hw,.08),T(wa,.4),T(sw*.93,.72),T(sw,.95),T(.05,1.03)]}
  else tor=[T(-.05,1.04),T(-sw,.95),T(-sw*.98,.7),T(-mix(wa,hw,L.box?.8:.2),.4),T(-hw,.12+hem*.5),T(-hw*.97,hem),T(0,hem-.03),T(hw*.97,hem),T(hw,.12+hem*.5),T(mix(wa,hw,L.box?.8:.2),.4),T(sw*.98,.7),T(sw,.95),T(.05,1.04)];
  const tp=cr(tor,6);shp(tp,L.c,line,.007);
@@ -78,6 +78,9 @@ hand(w,an,k,sd,line,o){const c=Math.cos(an),s=Math.sin(an),mz=o.palm||sd,q=(x,y)
  if(k=='peace'){fin(-.018,.06,-.032,.11,-.045,.158,.0128);fin(.008,.06,.014,.115,.022,.162,.0128)}
  blob([[-.03,-.005],[-.045,.03],[-.04,.075],[0,.09],[.038,.075],[.042,.03],[.026,-.005]].map(a=>q(...a)),sk,line,.006);for(let i=0;i<3;i++)ln([q(-.02+i*.02,.085),q(-.02+i*.02,.05)],line,W2);if(k!='thumb')shp(tube(cr([[-.043,.035],[-.02,.045],[.012,.04]],4,false),.0125).poly.map(a=>q(...a)),sk,line,W2)}
 hairBack(w,p){const h=this.hs,c=this.hair;
+ if(h=='afro'){for(let i=0;i<13;i++){const a=-.5+i*(Math.PI+1)/12;circ(Math.cos(a)*1.4,.6+Math.sin(a)*1.25,.52,c)}circ(0,.7,1.5,c)}
+ if(h=='pony'){blob([[.5,1.3],[1.3,1.5],[1.75+w*.5,.6],[1.7+w,-.9],[1.35+w,-1.7],[1.15+w*.6,-.5],[.9,.5]],c);ln([[1.2,1.2],[1.5+w*.5,.3],[1.45+w,-1]],this.hl,.05);blob([[-1.05,.6],[0,1.5],[1.05,.6],[1.08,-.3],[.6,-.7],[-.6,-.7],[-1.08,-.3]],c)}
+ if(h=='hijab')blob([[-1.1,1],[0,1.62],[1.1,1],[1.4,-.3],[1.55+w*.3,-1.7],[.8,-2.3],[-.8,-2.3],[-1.5+w*.3,-1.7],[-1.4,-.3]],this.tc,C.k,.055);
  if(h=='long'){blob([[-.9,1.0],[0,1.55],[.9,1.0],[1.22,0],[1.28+w*.5,-1.2],[1.35+w,-2.5],[.8+w,-3.0],[0+w*.8,-2.75],[-.8+w,-3.05],[-1.32+w,-2.5],[-1.25+w*.5,-1.2],[-1.2,0]],c);for(const x of[-.95,-.6,.65,1.0])ln([[x,-.6],[x*1.1+w*.5,-1.6],[x+w,-2.65]],this.hl,.05)}
  if(h=='bob')blob([[-.9,1.0],[0,1.5],[.9,1.0],[1.3,0],[1.42+w*.3,-.95],[1.0,-1.25],[0,-1.0],[-1.0,-1.25],[-1.42+w*.3,-.95],[-1.3,0]],c);
  if(h=='braid'){blob([[-1.05,.6],[0,1.5],[1.05,.6],[1.1,-.4],[.6,-1],[-.6,-1],[-1.1,-.4]],c);let x=.95,y=-.7;for(let i=0;i<8;i++){const xx=x+.18+w*i*.13+Math.sin(i*.5)*.1,yy=y-i*.42;blob([[xx-.32+i*.02,yy+.2],[xx,yy+.3],[xx+.32-i*.02,yy+.2],[xx+.2,yy-.25],[xx-.2,yy-.25]],c,this.hl,.045,5);if(i==7){circ(xx,yy-.36,.2,C.r);blob([[xx-.12,yy-.45],[xx+.12,yy-.45],[xx+.22,yy-.95],[xx-.2,yy-.95]],c)}}}
@@ -98,15 +101,18 @@ head(f,p,t,line,w){const{smile=.7,open=0,blink=0,worry=0,look:lk=0,wink=0,brow=0
  blob([[fx*1.35+.02,.12],[fx*1.35+.11,-.18],[fx*1.35+.17,-.30],[fx*1.35+.02,-.36],[fx*1.35+.05,-.15]],sd,null,0,5);ln([[fx*1.35-.12,-.30],[fx*1.35-.05,-.37],[fx*1.35+.06,-.35],[fx*1.35+.16,-.30]],line,.045);
  // mouth
  const mx=fx*1.2,my=-.68+fy*.6,mw=.27+.10*smile,cu=.12*smile-.14*worry;
- if(open>.12){const o=.10+.30*open,m=cr([[mx-mw,my+cu],[mx-mw*.45,my+.03+cu*.25],[mx+mw*.45,my+.03+cu*.25],[mx+mw,my+cu],[mx+mw*.55,my-o*.75],[mx,my-o],[mx-mw*.55,my-o*.75]],6);if(this.lip)shp(m,null,this.lip,.15);shp(m,'#5a0a14',line,.04);within(m,()=>{blob([[mx-mw,my+.2],[mx+mw,my+.2],[mx+mw*.8,my-.06],[mx,my-.10],[mx-mw*.8,my-.06]],C.w);circ(mx,my-o-.03,.2,C.r)})}
+ if(open>.12){const o=.10+.30*open,m=cr([[mx-mw,my+cu],[mx-mw*.45,my+.03+cu*.25],[mx+mw*.45,my+.03+cu*.25],[mx+mw,my+cu],[mx+mw*.55,my-o*.75],[mx,my-o],[mx-mw*.55,my-o*.75]],6);if(this.lip)shp(m,null,this.lip,.15);shp(m,'#5a0a14',line,.04);within(m,()=>{blob([[mx-mw,my+.2],[mx+mw,my+.2],[mx+mw*.8,my-.06],[mx,my-.10],[mx-mw*.8,my-.06]],C.w);circ(mx,my-o-.03,.2,'#D8455A')})}
  else{if(this.lip)blob([[mx-mw*.8,my+cu*.8],[mx-.07,my+.07],[mx,my+.045],[mx+.07,my+.07],[mx+mw*.8,my+cu*.8],[mx,my-.12]],this.lip);else blob([[mx-mw*.45,my-.02],[mx,my-.13],[mx+mw*.45,my-.02]],sd);ln([[mx-mw,my+cu],[mx-mw*.4,my-.01],[mx+mw*.4,my-.01],[mx+mw,my+cu]],line,.055)}
  if(this.beard)ln([[mx-.36,my+.12],[mx-.16,my+.21],[mx,my+.17],[mx+.16,my+.21],[mx+.36,my+.12]],hc,.12);
  if(this.bindi)circ(fx,.46+fy,.05,C.r);
  if(this.glass)for(const s of[-1,1]){const q=M([fx+s*.43,.05+fy]);X.beginPath();X.ellipse(q[0],q[1],.335*MS,.32*MS,0,0,7);X.fillStyle='rgba(255,248,234,.18)';X.fill();X.strokeStyle=C.k;X.lineWidth=.085*MS;X.stroke();ln(s<0?[[fx-.1,.08+fy],[fx+.1,.08+fy]]:[[fx+.76,.12+fy],[.98,.2]],C.k,.07);s<0&&ln([[fx-.76,.12+fy],[-.98,.2]],C.k,.07)}
  // front hair
  const hl=this.hl;
- if(h=='long'||h=='bob'||h=='bun'||h=='braid'){blob([[fx*.5-.1,1.22],[-.7,1.2],[-1.1,.6],[-1.12,-.15],[-.94,-.25],[-.84,.3],[-.5,.72],[fx*.5-.08,.98]],hc);blob([[fx*.5-.12,1.24],[.7,1.22],[1.12,.6],[1.12,-.15],[.96,-.25],[.86,.3],[.52,.7],[fx*.5-.1,.96]],hc);ln([[-.2,1.18],[-.72,.92],[-1.0,.35]],hl,.05);ln([[.05,1.2],[.74,.95],[1.02,.35]],hl,.05);ln([[.0,1.28],[.55,1.2],[.9,.9]],hl,.04)}
- if(h=='curly'){for(let i=0;i<9;i++){const a=.25+i*(Math.PI-.5)/8;circ(Math.cos(a)*.86,.52+Math.sin(a)*.52,.27+.05*Math.sin(i*3),hc)}for(let i=0;i<7;i++){const a=.35+i*.4,x=Math.cos(a)*.98,y=.62+Math.sin(a)*.72;ln([[x-.12,y],[x-.02,y+.13],[x+.12,y+.03],[x+.03,y-.06]],hl,.05)}}
+ if(h=='long'||h=='bob'||h=='bun'||h=='braid'||h=='pony'){blob([[fx*.5-.1,1.22],[-.7,1.2],[-1.1,.6],[-1.12,-.15],[-.94,-.25],[-.84,.3],[-.5,.72],[fx*.5-.08,.98]],hc);blob([[fx*.5-.12,1.24],[.7,1.22],[1.12,.6],[1.12,-.15],[.96,-.25],[.86,.3],[.52,.7],[fx*.5-.1,.96]],hc);ln([[-.2,1.18],[-.72,.92],[-1.0,.35]],hl,.05);ln([[.05,1.2],[.74,.95],[1.02,.35]],hl,.05);ln([[.0,1.28],[.55,1.2],[.9,.9]],hl,.04)}
+ if(h=='spiky'){const S=[[-1.0,.3]];for(let i=0;i<7;i++){const a=2.75-i*.42;S.push([Math.cos(a)*(1.75+.1*w),.55+Math.sin(a)*1.45],[Math.cos(a-.21)*1.12,.62+Math.sin(a-.21)*.86])}shp([...S,[.98,.3],[.6,.8],[0,.66],[-.6,.8]],hc,line,.04)}
+ if(h=='cap'){blob([[-1.04,.5],[-1.0,1.25],[-.4,1.72],[.4,1.72],[1.0,1.25],[1.04,.5],[0,.66]],this.tc,line,LW);blob([[fx-.95,.62],[fx,.86],[fx+1.0,.6],[fx+1.15,.38],[fx,.56],[fx-1.1,.4]],dk(this.tc),line,LW)}
+ if(h=='hijab'){const c=this.tc;blob([[fx*.4,1.5],[-.9,1.25],[-1.28,.3],[-1.1,-.8],[-.4,-1.55],[-.72,-.8],[-.86,.1],[-.7,.78],[fx*.4,1.02]],c,line,LW);blob([[fx*.4,1.5],[.9,1.25],[1.28,.3],[1.1,-.8],[.4,-1.55],[.72,-.8],[.86,.1],[.7,.78],[fx*.4,1.02]],c,line,LW);blob([[-1.0,-.9],[0,-1.42],[1.0,-.9],[1.25,-1.9],[0,-2.35],[-1.25,-1.9]],c,line,LW)}
+ if(h=='curly'||h=='afro'){for(let i=0;i<9;i++){const a=.25+i*(Math.PI-.5)/8;circ(Math.cos(a)*.86,.52+Math.sin(a)*.52,.27+.05*Math.sin(i*3),hc)}for(let i=0;i<7;i++){const a=.35+i*.4,x=Math.cos(a)*.98,y=.62+Math.sin(a)*.72;ln([[x-.12,y],[x-.02,y+.13],[x+.12,y+.03],[x+.03,y-.06]],hl,.05)}}
  if(h=='quiff'){blob([[-.98,.25],[-1.08,.85],[-.95,1.45],[-.3,1.95+w*.1],[.6,2.0+w*.15],[1.12,1.55],[1.05,.8],[.98,.25],[.86,.62],[.4,.80],[-.3,.74],[-.84,.62]],hc);for(let i=0;i<5;i++)ln([[-.72+i*.32,.86],[-.55+i*.34,1.3],[-.15+i*.27,1.72]],hl,.05)}
  if(h=='turban'){const tc=this.tc;blob([[-1.05,.32],[-1.32,.95],[-1.0,1.75],[0,2.12],[1.0,1.75],[1.32,.95],[1.05,.32],[.55,.62],[0,.98],[-.55,.62]],tc,line,LW);within(cr([[-1.05,.32],[-1.32,.95],[-1.0,1.75],[0,2.12],[1.0,1.75],[1.32,.95],[1.05,.32],[.55,.62],[0,.98],[-.55,.62]],8),()=>{blob([[.4,2.3],[.75,1.5],[.7,.4],[1.6,.2],[1.6,2.3]],dk(tc))});for(let i=0;i<4;i++){ln([[-1.12-.03*i,.5+.27*i],[-.5,.92+.27*i],[.12,1.12+.24*i]],line,.045);ln([[1.12+.03*i,.5+.27*i],[.5,.92+.27*i],[-.05,1.12+.24*i]],line,.045)}blob([[-.2,.86],[0,.98],[.2,.86],[0,.72]],hc)}
  if(f.sweat)for(const[x,y,d]of[[-1.15,.5,0],[1.2,.75,.4]]){const u=(t*.7+d)%1,yy=y-u*.9;blob([[x,yy+.24],[x+.11,yy],[x,yy-.09],[x-.11,yy]],C.c,line,.04,5)}}
@@ -114,10 +120,10 @@ head(f,p,t,line,w){const{smile=.7,open=0,blink=0,worry=0,look:lk=0,wink=0,brow=0
 // ---- casting ----
 const SKIN={light:['#E8B48C','#BC7F58'],tan:['#D9955F','#A9633A'],brown:['#C07A45','#8E4E2C'],deep:['#A9683C','#7A4226'],dark:['#8F512E','#5F3019']};
 /** person('riya',{skin:'tan',hs:'long',fem:1,top:{...},leg:{...},sh:C.w}) — see references/engine-api.md for every option */
-const HAIRS=['long','bob','braid','bun','curly','quiff','turban'];
+const HAIRS=['long','bob','braid','bun','curly','quiff','turban','afro','pony','spiky','cap','hijab'];
 const person=(name,o={})=>{const sk=SKIN[o.skin||'brown'];if(!sk)throw Error('skin must be one of '+Object.keys(SKIN));if(!HAIRS.includes(o.hs||'quiff'))throw Error('hs must be one of '+HAIRS);return new Kid({hs:'quiff',sh:C.w,tc:C.y,...o,name,skin:sk[0],skd:sk[1],top:{c:C.b,box:1,...o.top},leg:{t:'reg',c:C.k,...o.leg}})};
 /** n background people in palette colours, always the same for the same n */
-const crowdOf=n=>[...Array(n)].map((_,i)=>{const f=i%2,q=a=>a[Math.floor(hash(i*3+a.length)*a.length)];return person('bg'+i,{fem:f,hs:f?['long','bob','bun','braid'][(i>>1)%4]:['quiff','curly'][(i>>1)%2],skin:Object.keys(SKIN)[(i*2+1)%5],top:{c:[C.r,C.y,C.b,C.w,C.p][i%5],short:i%3==0,hood:i%3==1},leg:{t:['reg','wide','cargo'][i%3],c:[C.k,C.b,C.w,C.r][(i*3+1)%4]},sh:[C.w,C.r,C.y][i%3],ear:f?C.y:0,lip:f?C.R:0,sc:.94+.03*(i%4)})});
+const crowdOf=(n,seed=0)=>[...Array(n)].map((_,k)=>{const i=k+(seed?Math.floor(hash(seed)*900)*2:0),f=i%2,q=a=>a[Math.floor(hash(i*3+a.length)*a.length)];return person('bg'+i,{fem:f,hs:f?['long','bob','bun','braid','pony','hijab'][(i>>1)%(seed?6:4)]:['quiff','curly','spiky','cap','afro'][(i>>1)%(seed?5:2)],skin:Object.keys(SKIN)[(i*2+1)%5],top:{c:[C.r,C.y,C.b,C.w,C.p][i%5],short:i%3==0,hood:i%3==1},leg:{t:['reg','wide','cargo'][i%3],c:[C.k,C.b,C.w,C.r][(i*3+1)%4]},sh:[C.w,C.r,C.y][i%3],ear:f?C.y:0,lip:f?'#A8324A':0,sc:.94+.03*(i%4)})});
 // ---- acting: one key pose per count ----
 const up=(x,o)=>P({lx:.36,ly:.36,rx:-.36,ry:.36,lpx:1,lpy:-.1,rpx:-1,rpy:-.1,hx:x*.06,lean:-x*.10,hr:x*.12,...o});
 const FOLD=(x)=>P({rx:.11,ry:-.27,lx:-.12,ly:-.20,lpx:1,lpy:-.3,rpx:-1,rpy:-.3,lh:'fist',rh:'fist',hx:x*.075,tilt:-x*.10,lean:x*.10,hr:-x*.17,ht:x*.35,lfx:.17,rfx:-.17});
@@ -141,13 +147,19 @@ const MOVES={
  sad:[P({hn:-.7,hr:.12,lean:.08,lx:.19,ly:-.55,rx:-.19,ry:-.55,lfx:.09,rfx:-.09,hy:.04}),P({hn:-.8,hr:.06,lean:.05,lx:.18,ly:-.55,rx:-.20,ry:-.55,lfx:.09,rfx:-.09,hy:.035})],
  shrug:[P({lx:.42,ly:-.10,rx:-.42,ry:-.10,lpx:.1,rpx:-.1,lpy:-1,rpy:-1,hr:.16,ht:.2}),P({lx:.40,ly:-.16,rx:-.40,ry:-.16,lpx:.1,rpx:-.1,lpy:-1,rpy:-1,hr:-.10})],
  wavehi:[P({rx:-.36,ry:.34,rpx:-1,rpy:-.2,lx:.24,ly:-.44,hr:-.08}),P({rx:-.24,ry:.38,rpx:-1,rpy:-.2,lx:.24,ly:-.44,hr:.05})]};
-const BPM=VIDEO.bpm||(typeof AUDIO!='undefined'&&AUDIO.bpm)||100,PHASE=VIDEO.phase??((typeof AUDIO!='undefined'&&AUDIO.phase)||0),beat=t=>(t-PHASE)*BPM/60,pulse=t=>(1-((beat(t)%1)+1)%1)**2; // pulse: 1 on the beat, falling to 0
+const BPM=VIDEO.bpm||(typeof AUDIO!='undefined'&&AUDIO.bpm)||100,PHASE=VIDEO.phase??((typeof AUDIO!='undefined'&&AUDIO.phase)||0),BEATS=!VIDEO.bpm&&typeof AUDIO!='undefined'&&AUDIO.beats||[],
+ /** beat number at t; follows the real beats, so a song that speeds up or slows down stays in sync */
+ beat=t=>{const n=BEATS.length,g=(t-PHASE)*BPM/60;if(n<2||t<BEATS[0][0])return g;if(t>=BEATS[n-1][0])return n-1+(t-BEATS[n-1][0])*BPM/60;let i=cl(Math.floor(g),0,n-2);while(BEATS[i][0]>t)i--;while(BEATS[i+1][0]<=t)i++;return i+(t-BEATS[i][0])/(BEATS[i+1][0]-BEATS[i][0])},pulse=t=>(1-((beat(t)%1)+1)%1)**2; // pulse: 1 on the beat, falling to 0
 /** loudness of the voice/song at t, 0..1, from audio.js; 0 without audio */
 const voice=t=>typeof AUDIO=='undefined'?0:AUDIO.env[cl(Math.round((t+.02)*30),0,AUDIO.env.length-1)]||0;
 /** Put a performer on stage. move = MOVES name or array of poses. pos=[x,floor y,z] metres.
  o: rate (counts per beat, .5 = calmer), off (count offset), lag (counts late), flip, screen, pose{}, face{}, say (true = mouth follows audio, number = openness), phoneAt, th (turn, radians) */
-function act(who,move,pos,t,o={}){const keys=typeof move=='string'?MOVES[move]:move;if(!keys)throw Error('no move "'+move+'". Have: '+Object.keys(MOVES));
+function act(who,move,pos,t,o={}){if(typeof move=='string')used('move '+move);const keys=typeof move=='string'?MOVES[move]:move;if(!keys)throw Error('no move "'+move+'". Have: '+Object.keys(MOVES));
  const b=beat(t)*(o.rate??1)-(o.lag??who.seed*.12)+(o.off||0),p=seq(keys,b,o.span,.045*Math.min(1,o.rate??1)**2),bl=((t*.37+who.seed*5)%1.9)<.10?1:0,mouth=o.say===true?(voice(t)||.35+.35*Math.sin(t*17+who.seed*9)*Math.sin(t*7.3)):(o.say||0);
  who.draw({...p,...(o.pose||{})},pos,{t,...o,flip:o.flip||1,face:{smile:.8,open:cl(mouth),blink:bl,...(o.face||{})}})}
 /** several performers, far ones first: [[who,move,[x,y,z],opts],...] */
 const cast=(list,t,g={})=>[...list].sort((a,b)=>b[2][2]-a[2][2]).forEach(([w,m,p,o])=>act(w,m,p,t,{...g,...o}));
+
+// ---- the music as numbers: time of a beat or bar, and what the current beat sounds like ----
+(()=>{const beatTime=n=>{const b=BEATS,i=Math.floor(n);return b[i]&&b[i+1]?mix(b[i][0],b[i+1][0],n-i):b.length&&n>=b.length-1?b[b.length-1][0]+(n-b.length+1)*60/BPM:PHASE+n*60/BPM},at=(t,k)=>BEATS[Math.floor(beat(t)+1e-6)]?.[k];
+Object.assign(window,{beatTime,barTime:n=>beatTime(n*4),kick:t=>(at(t,1)??1)*pulse(t),snare:t=>(at(t,2)??1)*pulse(t),energy:t=>{const a=at(t,3)??.7,b=BEATS[Math.floor(beat(t)+1e-6)+1]?.[3]??a;return mix(a,b,((beat(t)%1)+1)%1)}})})();

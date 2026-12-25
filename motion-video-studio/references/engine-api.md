@@ -1,6 +1,6 @@
 # Engine reference
 
-Contents: [Config](#config) · [Shots](#shots-and-transitions) · [Time and easing](#time-and-easing) · [Camera](#camera) · [People](#people) · [Poses](#custom-poses) · [Sets](#sets-and-backgrounds) · [Lettering](#lettering-and-captions) · [Diagrams](#diagrams-and-charts) · [Images](#images-logos-phones) · [Drawing](#drawing-your-own)
+Contents: [Config](#config) · [Shots](#shots-and-transitions) · [Time and easing](#time-and-easing) · [Camera](#camera) · [People](#people) · [Poses](#custom-poses) · [Worlds](#worlds) · [Sets](#sets-and-backgrounds) · [Lettering](#lettering-and-captions) · [Diagrams](#diagrams-and-charts) · [Images](#images-logos-phones) · [Drawing](#drawing-your-own)
 
 All names are globals. `X` is the canvas 2D context, `W` and `H` the frame size, `U` is 1 on a 1080-wide frame (multiply pixel sizes by it if you change resolution).
 
@@ -13,7 +13,9 @@ All names are globals. `X` is the canvas 2D context, `W` and `H` the frame size,
 | `w h fps dur` | even pixel sizes, 24/30/60, length in seconds (`dur` required) |
 | `audio` | file in the project folder, or `null` |
 | `bpm phase` | override the analysed tempo; without audio they set the acting speed (default 100, 0) |
-| `palette` | `'poster' 'night' 'paper' 'fresh'`, or an object such as `{b:'#0A5',B:'#063'}` merged over poster |
+| `palette` | `'poster' 'night' 'paper' 'fresh'`, an object such as `{b:'#0A5',B:'#063'}` merged over poster, or a generated one: `{hue:0..360, scheme:'triad' 'split' 'analog' 'duo' 'square', sat:0..1, dark:1}` |
+| `line` | how everything is drawn: `ink` outlines, `cut` layered paper without outlines, `sketch` thin hand-drawn line that shimmers |
+| `title` | lettering of `title()`: `extrude`, `flat`, `outline`, `blocks`. One title can override it with `{style}` |
 | `images` | `{logo:'logo.png',screen:'app.png'}`, used by name |
 | `ink grain blur fadeOut` | line weight (1), film grain 0..1 (1), sub-frames per frame (1), final fade in seconds (.4) |
 
@@ -39,7 +41,8 @@ Colours: `C.y Y` yellow and its shade, `C.b B` blue, `C.r R` red, `C.k` ink, `C.
 - 0..1 in: `sm` smooth, `out` fast then soft, `inOut` strong both ends, `back` overshoots, `anticipate` pulls back first.
 - `spring(sec,damping=.45,freq=14)` settles after overshoot. `stagger(t,i,gap,dur)` progress for item i.
 - `wob(t,hz,phase)` sine for idle movement. `hash(n)` fixed pseudo-random 0..1.
-- `beat(t)` beat count, `pulse(t)` 1 on each beat falling to 0, `voice(t)` loudness 0..1. `BPM`, `PHASE` for cut times: bar n starts at `PHASE+n*240/BPM`.
+- `beat(t)` beat count, `pulse(t)` 1 on each beat falling to 0, `voice(t)` loudness 0..1. 
+- The music, beat by beat: `kick(t)` and `snare(t)` are the strength of this beat's low and high hit, falling to 0; `energy(t)` is loudness 0..1. `beatTime(n)` and `barTime(n)` give the real time of beat or bar n, counted from 0. Use them for cuts. `BPM` and `PHASE` are the average tempo and the first bar.
 
 ## Camera
 
@@ -56,7 +59,8 @@ People are about 1.75 m tall. Head centre is near 1.55, chest 1.2.
 | Option | Values |
 |---|---|
 | `skin` | light tan brown deep dark |
-| `hs` hair | long bob braid bun curly quiff turban (`tc` turban colour) |
+| `hs` hair | long bob braid bun pony curly afro quiff spiky cap turban hijab (`tc` cloth colour of the last three) |
+| `big build` | head size and body width, 1 is normal. 1.2 and more reads as a child or a cartoon; `build:.85` slim, `1.3` broad |
 | `hair hl` | hair colour, highlight colour |
 | `fem beard glass bindi ear lip bangle` | 1 or a colour (`ear lip bangle` take colours) |
 | `top` | `{c, sl sleeve colour, short, hood, long (kurta), crop, box, col collar, cuff, trim, inn inner shirt, innPat, pat:'stripe'/'check', c2, txt:'A', tc, logo:'imageName'}` |
@@ -65,7 +69,7 @@ People are about 1.75 m tall. Head centre is near 1.55, chest 1.2.
 | `bag` | a colour for a backpack, or `'jhola'` |
 | `sc` | height scale: child .7, adult .95 to 1.05 |
 
-`crowdOf(n)` returns n background people.
+`crowdOf(n,seed)` returns n background people; another seed gives other people.
 
 `act(who,move,[x,floorY,z],t,options)`. `cast([[who,move,[x,y,z],options],...],t,shared)` sorts by depth for you.
 
@@ -84,6 +88,17 @@ Moves: dance `bhangra step wave kick pump fold torch`; acting `idle talk explain
 | `span` | share of the beat spent moving (.62); smaller is snappier |
 
 `headAt(who,pos)` gives the screen point above a standing head. `walk` animates on the spot, so also move `x` over time.
+
+## New steps
+
+`dance(seed,energy)` writes an 8-count phrase, a 4-count and its mirror. Another seed gives another phrase; energy 0..1 goes from a sway to jumps. Use the song's name as the seed, one phrase for verses and one for the chorus, with `lag:0`:
+
+```js
+const verse=dance('monsoon verse',.35),chorus=dance('monsoon chorus',.95);
+act(mia,t<barTime(8)?verse:chorus,[0,0,0],t,{lag:0});
+```
+
+Look at a beat sheet before keeping a phrase. If two counts look alike, change the seed or write the step yourself.
 
 ## Custom poses
 
@@ -106,7 +121,35 @@ act(mia,throwIt,[0,0,0],t,{lag:0});
 | `hr ht hn` | head roll, turn, nod (negative looks down) |
 | `j` | jump height |
 
+## Worlds
+
+`world(t,{hour,far,near,ground,weather,seed,count,amount,gap,sun})` builds a place. Call it after the camera, before people. The same seed always gives the same place, so reuse the seed when a place returns and change it for a new one.
+
+| Part | Values |
+|---|---|
+| `hour` | dawn day noon dusk night storm: sky, light, and a tint over everything |
+| `far` | none hills mountains city oldtown dunes sea forest planets |
+| `ground` | grass sand snow road tiles wood water cloud |
+| `near` | one or a list: tree pine palm cactus flower rock house tower dome lamp stall tent boat coral crystal sign windmill |
+| `weather` | none rain snow leaves petals fireflies bubbles lanterns birds fish |
+| `count amount gap` | near objects (12), weather pieces (60), clear metres in the middle (1.8) |
+| `sun` | `[x,y]` as shares of the frame |
+
+Unusual pairs make fresh places: coral with `dawn` and `hills`, crystals on `water`, lamps on `cloud`. For indoors use `wood` or `tiles`, `far:'none'`, and draw the walls.
+
+- `foreground(t,weather,n)` draws a few pieces again in front of the people, for depth.
+- `stand(x,y,z,()=>{...})` draws your own object standing in the world. Inside it `blob(points,fill,stroke,w)`, `shp`, `ln(points,col,w)`, `circ(x,y,r,fill)` and `quad(x0,y0,x1,y1,fill)` use metres from its foot, y up.
+- `PROPS.name=(n,t,c,lit)=>{...}` adds your object to `near`. n is a fixed random number per copy, `c(colour)` applies the hour's tint, `lit` is true in the dark. `blend(a,b,k)` mixes two colours.
+
+```js
+function jelly(x,y,z,s,t,col){stand(x,y,z,()=>{const k=kick(t),w=s*(1-.2*k),h=s*(.8+.3*k);   // squeezes on each low hit
+ for(let i=-2;i<3;i++)ln([...Array(6)].map((_,j)=>[i*w*.33+.07*s*j*Math.sin(t*2.4-j*.8+i),-j*s*.34]),C.w,s*.09);
+ blob([[-w,0],[-w*.85,h*.75],[0,h*1.1],[w*.85,h*.75],[w,0],[0,h*.04]],col,C.k,.03)})}
+```
+
 ## Sets and backgrounds
+
+These are fixed places that look the same in every film. Prefer `world` unless the script names one of them.
 
 Call after the camera. `mood` is `DAY` or `NIGHT`.
 

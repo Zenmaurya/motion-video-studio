@@ -1,6 +1,6 @@
 ---
 name: motion-video-studio
-description: Creates finished animated videos (MP4) from code, with illustrated characters who act, dance and talk, cinematic camera moves, kinetic lettering, charts and beat-synced cuts. Covers songs and music videos, reels, shorts, stories, educational explainers, ads and promos, lyric videos, greetings and logo animation, in vertical, square or widescreen. Use whenever someone wants a video, reel, animation, motion graphics or an animated story, song or lesson, including Hinglish requests such as "video banao", "reel bana do" or "animation chahiye", even if they name no tool. Not for trimming or subtitling existing footage, or for photorealistic video.
+description: Creates finished animated videos (MP4) from code, with illustrated characters who act, dance and talk, cinematic camera moves, kinetic lettering, charts and beat-synced cuts. Designs a new world, look and choreography for each film from its audio or script, and measures every frame. Covers songs and music videos, reels, shorts, stories, educational explainers, ads and promos, lyric videos, greetings and logo animation, in vertical, square or widescreen. Use whenever someone wants a video, reel, animation, motion graphics or an animated story, song or lesson, including Hinglish requests such as "video banao", "reel bana do" or "animation chahiye", even if they name no tool. Not for trimming or subtitling existing footage, or for photorealistic video.
 license: MIT (see LICENSE). Bundled Anek font under SIL OFL 1.1 (assets/engine/fonts/OFL-Anek.txt).
 compatibility: Needs Node 18+, Chrome/Edge/Chromium and ffmpeg for MP4 export. With Node only, it can export a self-playing HTML file that records video in any browser.
 ---
@@ -16,13 +16,23 @@ A film is a list of shots. Each shot is a function of time that draws one frame.
 Copy this checklist and work through it.
 
 ```
-[ ] 1 Brief      who watches, what they should feel or do, format, length
-[ ] 2 Setup      doctor, new project, analyse audio
-[ ] 3 Shot list  written before any code
-[ ] 4 Build      two or three shots, look, then the rest
-[ ] 5 Review     stills, strip, check; fix; repeat
-[ ] 6 Deliver    render, verify, report honestly
+[ ] 1 Brief       who watches, what they should feel or do, format, length
+[ ] 2 Setup       doctor, new project, storyboard.mjs on the audio or script
+[ ] 3 Storyboard  every ? filled from the words and the beats, before any code
+[ ] 4 Build       cast, objects made for this film, two or three shots, look, the rest
+[ ] 5 Review      beats, stills, inspect; fix; repeat
+[ ] 6 Deliver     render, verify, report honestly
 ```
+
+## Every film is new
+
+People notice at once when the second video looks like the first. So the picture must come from this audio or this script, not from an example:
+
+- Read or analyse the source first. The place, hour, weather, people, colours and steps each need a reason in the words or the sound. "Quiet, warm, then a lift" can be the sea floor before sunrise. It is not a college courtyard because an example had one.
+- Draw at least one object that exists only in this film, and let it change as the story does. A torn kite that gets patched says more than any stock set.
+- Do not start from `song`, `story` or `explainer`. They are finished examples to read for technique. Do not carry over their cast, sets, wording or shot order.
+- `campus`, `station`, `shop`, `room` and the named dance moves look the same every time. Use one only if the script asks for that place or step. Otherwise use `world` and `dance` with this film's own seed.
+- The tools remember what earlier films on this computer were made of. When `render` or `inspect` warns that a film shares its ingredients with another, change it, unless the user wants a series.
 
 ### 1. Brief
 
@@ -36,39 +46,48 @@ If the user gives a reference image or link, look at it and write down its palet
 
 ```
 node <skill>/scripts/studio.mjs doctor
-node <skill>/scripts/studio.mjs new myfilm song        # or: story, explainer
-node <skill>/scripts/analyze-audio.mjs myfilm/song.mp3 myfilm
+node <skill>/scripts/studio.mjs new myfilm
+node <skill>/scripts/storyboard.mjs myfilm                       # audio named in film.config.js
+node <skill>/scripts/storyboard.mjs myfilm --script words.txt    # a script, or lyrics together with audio
 ```
 
-Copy the audio and images into the project folder first. The analyser prints tempo, bar length and energy sections, and writes `audio.js` so characters dance on the beat and mouths follow the voice. If it reports LOW confidence, try half or double tempo and set `bpm` yourself.
+Copy the audio and images into the project folder and set `audio` in `film.config.js` first. `storyboard.mjs` then writes:
 
-Start from the nearest template, read its `film.js` in full, then replace its story, cast and words. It shows working staging values. Leaving template content in the film is a failure.
+- `audio.js`: the time, low hit, high hit and loudness of every beat, energy sections, and stretches where the voice range is loud. Characters, `kick(t)` and cuts all follow the real beats, even when the tempo drifts. If it reports LOW confidence, try half or double tempo and set `bpm` yourself.
+- `storyboard.md`: one row per shot, timed to the bars or to reading speed, with the lift, the quiet part and the peak marked, and three looks (palette, line, title) that recent films have not used.
 
-### 3. Shot list
+You cannot hear the audio and the tool does not recognise words. If there are lyrics or speech and no text, ask for the text. When both are given, words are spread by length, so correct them if the user knows the times.
 
-Read [references/directing.md](references/directing.md) now. Its recipes for songs, stories, lessons, ads and other formats decide the structure. Then write one line per shot:
+### 3. Storyboard
 
-`time | what happens | feeling | framing and camera | move | words on screen | transition in`
+Read [references/directing.md](references/directing.md) now. Then open `storyboard.md` and replace every `?`:
 
-Check the list before coding:
+- **What we see** comes from that row's words, shown rather than repeated: for "the wind read it", a page on a kite above the city, not a person saying so.
+- **Pose or step** follows the pattern column: a big shape on `K`, a sharp one on `S`, stillness on `.`.
+- **Energy** sets size: quiet rows are close, sparse and slow. The peak row is the widest, brightest and most crowded picture in the film.
+
+Check before coding:
 - The first 2 seconds show the most interesting image, already moving.
-- Neighbouring shots differ in at least two of: size, angle, background colour, number of people.
+- Neighbouring shots differ in at least two of: place, size, angle, background colour, number of people.
 - Each shot has one idea and one place to look.
+- Read the "what we see" column alone. If it could belong to another song or script, make it more specific.
 - Facts and figures are verified. Lyrics come from the user, never from guesswork.
+
+`check` warns while any `?` is left.
 
 ### 4. Build
 
 Read [references/engine-api.md](references/engine-api.md) before writing code. Guessing function names wastes more time than reading it.
 
-`film.config.js` holds `const VIDEO={w,h,fps,dur,audio,palette,images}`. `film.js` holds the cast and the shots:
+`film.config.js` holds `const VIDEO={w,h,fps,dur,audio,palette,line,title,images}`. `film.js` holds the cast and the shots:
 
 ```js
 const mia=person('mia',{fem:1,hs:'bob',skin:'tan',top:{c:C.r,hood:1},leg:{t:'wide',c:C.b}});
 const SHOTS=[
  {t:[0,3],draw(t,u,p){           // t film seconds, u seconds into the shot, p progress 0..1
   shotOn(0,0,mix(3,2.4,sm(p)),{a:mix(-.2,.1,p),eye:.7,aim:1.2});   // 1 camera
-  burst(C.b,C.B,t*.4);                                             // 2 background
-  act(mia,'step',[0,0,0],t,{say:true});                            // 3 people
+  world(t,{hour:'dusk',far:'sea',ground:'sand',near:['palm','boat'],weather:'lanterns',seed:'mia-song'}); // 2 place
+  act(mia,dance('mia-song',energy(t)>.6?.9:.4),[0,0,0],t,{lag:0,say:true}); // 3 people
   title('Hello!',W/2,400,190,.4,t,{fill:C.y,rot:-.04});            // 4 words last
  }},
  {t:[3,6],in:{type:'whip',d:.3},draw(t,u,p){ /* ... */ }}];
@@ -76,17 +95,23 @@ const SHOTS=[
 
 Keep that order: camera, background, people far to near, words. Build two or three shots, look at them, and settle the style before writing the rest.
 
-When the kit lacks something the story needs (a rocket, a cell, a chai glass), draw it with the primitives in the API reference. Custom props made for this film are what stop it looking like a template.
+When the kit lacks something the story needs (a rocket, a cell, a chai glass), draw it with the primitives in the API reference. Make it react: scale or brighten it with `kick(t)`, open it with `energy(t)`.
 
 ### 5. Review
 
-You cannot judge a film from its code. Look at the images.
+You cannot judge a film from its code. Look at the images, then let the numbers find what eyes miss.
 
 ```
-node <skill>/scripts/studio.mjs stills myfilm 0.5,2,3.4,5    # one or more per shot
-node <skill>/scripts/studio.mjs strip  myfilm 2.8            # consecutive frames: motion and cuts
-node <skill>/scripts/studio.mjs check  myfilm                # clipped or colliding text, gaps, flicker
+node <skill>/scripts/studio.mjs beats   myfilm --from 0 --to 20   # one labelled frame per beat: read the dance beat by beat
+node <skill>/scripts/studio.mjs stills  myfilm 0.5,2,3.4,5        # one or more per shot
+node <skill>/scripts/studio.mjs strip   myfilm 2.8                # consecutive frames: motion and cuts
+node <skill>/scripts/studio.mjs check   myfilm                    # fast: clipped or colliding text, gaps, flicker
+node <skill>/scripts/studio.mjs inspect myfilm                    # draws and measures every frame
 ```
+
+`inspect` reports frozen stretches, single-frame flashes, jumps inside a shot, blank frames, shots that repeat a picture, cuts off the beat, and likeness to earlier films. `out/report.md` has the movement of each shot and `out/frames.csv` has every frame. Movement should rise and fall with the storyboard's energy column. For dance, "movement on beats" should be clearly above 1.
+
+Each beat label is seconds, then bar.beat. On beat sheets ask of every frame: is the pose a new, clear shape, and does the picture change at the lift?
 
 Open `out/stills.jpg` and score each shot against this list. Fix every "no", then look again. Expect two or three rounds.
 
@@ -97,9 +122,10 @@ Open `out/stills.jpg` and score each shot against this list. Fix every "no", the
 - Does something move in every held moment (camera, breathing, background)?
 - In the strip, do movements ease in and settle instead of sliding at constant speed?
 - Do cuts land on the beat or the end of a phrase?
+- Would someone who saw your last film know this is a different one from a single frame?
 - Would this frame work as a poster? If not, simplify it or push the angle.
 
-If you cannot view images, say so in your report. `check` finds layout faults, not weak design.
+If you cannot view images, say so in your report. `check` and `inspect` find faults, not weak design.
 
 ### 6. Deliver
 
@@ -107,7 +133,7 @@ If you cannot view images, say so in your report. `check` finds layout faults, n
 node <skill>/scripts/studio.mjs render myfilm --out my-video.mp4
 ```
 
-Confirm the printed size, frame count and length match the brief. Tell the user where the file is, what you checked, and what you could not. You cannot hear the result, so ask them to check sync by ear. Offer to fix any moment they give a timestamp for: edit that shot and render again.
+`render` measures every frame again and prints any fault left. Confirm the printed size, frame count and length match the brief. Tell the user where the file is, what you checked, and what you could not. You cannot hear the result, so ask them to check sync by ear. Offer to fix any moment they give a timestamp for: edit that shot and render again.
 
 ## When tools are missing
 

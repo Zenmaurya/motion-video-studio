@@ -3,7 +3,7 @@
 const post=(p,b)=>fetch(p,{method:'POST',body:b});
 try{await boot();
  if(job){const w=q.get('w')||0,F=q.has('f')?q.get('f').split(',').map(Number):[...Array(q.get('b')-q.get('a'))].map((_,i)=>+q.get('a')+i);
-  for(const f of F){frame(f);const b=await new Promise(r=>c.toBlob(r,'image/jpeg',.95));await post('/put?f='+f,b)}await post('/done?w='+w,JSON.stringify([...WARN]));return}
+  for(const f of F){frame(f);if(q.has('label')){const b=beat((f+.5)/FPS),z=Math.min(W,H)/15;X.font='700 '+z+'px system-ui';X.textAlign='left';X.fillStyle='#000';X.fillRect(0,0,W*.62,z*1.4);X.fillStyle='#fff';X.fillText((f/FPS).toFixed(2)+'s  '+(b<0?'':Math.floor(b/4)+'.'+(Math.floor(b)%4+1)),z*.3,z*1.05)}const b=await new Promise(r=>c.toBlob(r,'image/jpeg',.95));await post('/put?f='+f,b)}await post('/done?w='+w,JSON.stringify({warn:[...WARN],used:[...USED],shots:SHOTS.map(s=>[s.t[0],s.t[1],s.in&&s.in.type!='cut'?s.in.d||.45:0])}));return}
  const D=DUR();$('ui').hidden=false;$('seek').max=D;let t=0,on=false,last=0,A=null;if(VIDEO.audio){A=new Audio(VIDEO.audio);A.preload='auto'}
  const show=()=>{frame(Math.min(Math.round(t*FPS),Math.ceil(D*FPS)-1));$('seek').value=t;$('clock').textContent=t.toFixed(2)+' / '+D.toFixed(1)+'s';$('log').textContent=[...WARN].join('\n')};
  const loop=n=>{if(!on)return;t=A&&!A.paused?A.currentTime:t+(n-last)/1000;last=n;if(t>=D){stop();t=0}show();requestAnimationFrame(loop)};let onStop=null;const stop=()=>{on=false;A&&A.pause();$('play').textContent='Play';onStop&&onStop();onStop=null},go=()=>{on=true;last=performance.now();$('play').textContent='Pause';if(A){A.currentTime=t;A.play()}requestAnimationFrame(loop)};

@@ -61,10 +61,21 @@ Acting for emotion: change the pose first, then the face 0.1 to 0.2 s later. Eye
 - Over a busy set, give text a `bg` plate or move it to empty sky.
 - Write in the audience's language. Hindi and other Indian scripts work when the system has a font for them; look at a still to confirm.
 
+## From sound or words to picture
+
+Do this on paper before choosing any function.
+
+1. **Listen through the numbers.** Tempo, brightness and the energy column describe a body: slow and dark is weight, water, night; fast and bright is sparks, streets, noon. Find the quietest row and the peak. The film is the journey between them.
+2. **Find the images already in the words.** Underline the nouns and verbs of each line. Prefer the concrete (kite, roof, page) to the abstract (hope, dream). If a line is abstract, ask what a camera could film while it is said.
+3. **Pick one object and give it a life.** It appears early, is changed by what happens, and returns at the end.
+4. **Write three ideas for the place and drop the first.** The first is what everyone would make, and what you would make next time too.
+5. **Map beats to parts of the picture.** Low hits move something heavy (bodies, ground, a jellyfish), high hits something small (hands, stars, lights), energy opens the camera and adds people.
+6. **Let the look follow the feeling.** `cut` is tender and handmade, `sketch` is intimate and restless, `ink` is loud and comic. Analog and duo palettes feel calm, triad and square feel busy.
+
 ## Recipes by format
 
 ### Song, dance, music video
-Analyse the audio first. Cut on bars, and change place, colour or number of people at each energy section. Build up: one person, two, group, crowd. Give the chorus one signature move and repeat it every chorus, so people can copy it. Keep the biggest wide shot for the last chorus and leave quiet sections sparse. Characters sing with `say:true` only in vocal passages. For lyrics, use text supplied by the user with word times; without times, show short hook phrases at section starts.
+Analyse the audio first. Cut on bars, and change place, colour or number of people at each energy section. Build up: one person, two, group, crowd. Give the chorus one signature move and repeat it every chorus, so people can copy it. Keep the biggest wide shot for the last chorus and leave quiet sections sparse. Use this song's own `dance` seeds. Characters sing with `say:true` only in vocal passages. For lyrics, use text supplied by the user with word times; without times, show short hook phrases at section starts.
 
 ### Story
 Want, obstacle, choice, change. Give the hero a visible trait and one object that matters. Show the problem in the first shot. Let at least one shot play without words. Mirror the first frame in the last so the change is visible. A 30 s story has room for two or three characters and two places.

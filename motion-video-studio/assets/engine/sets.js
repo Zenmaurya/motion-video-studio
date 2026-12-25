@@ -9,7 +9,7 @@ function win(x,y,w,h,z,H_){poly3(archPts(x,y,w,h,z),H_.pane,H_.fr==C.k&&H_==NIGH
 function ashoka(x,z,h,H_,t){const s=Math.sin(t*3.14+x)*.10;rect(x-.09,0,x+.09,1,z,H_.tr,null);const P_=[[-.0,h],[.42,h*.68],[.62,h*.32],[.45,.75],[-.45,.75],[-.62,h*.32],[-.42,h*.68]].map(p=>[x+p[0]+s*(p[1]/h)**2,p[1]]);const o=M;M=q=>pr([q[0],q[1],z]);blob(P_,H_.tr,H_.ln,.02);for(let i=1;i<9;i++){const y=.8+(h-1.4)*i/9,w=.42*(1-i/11);ln([[x-w+s*(y/h)**2,y-.22],[x+s*(y/h)**2,y+.02],[x+w+s*(y/h)**2,y-.22]],H_.th,.035)}M=o}
 function floor(h,x0=-6,x1=6,z0=-3,z1=7){poly3([[-60,0,-4],[60,0,-4],[60,0,60],[-60,0,60]],h.f1);for(let i=x0;i<x1;i++)for(let j=z0;j<z1;j++)if((i+j)&1)flat(i,i+1,0,j,j+1,h.f2)}
 /** columned hall with a dome: college, museum, court, town hall */
-function campus(h,t,sign='UNIVERSITY'){sky(h,t);floor(h);cam.p[2]+=3;
+function campus(h,t,sign='UNIVERSITY'){used('set campus');sky(h,t);floor(h);cam.p[2]+=3;
  for(const s of[-1,1]){box(...(s<0?[-13,0,-4]:[4,0,13]),6.6,13,18,h.wall,h.sd,h.sd,h.ln);const a=s<0?-13:4;rect(a,6.6,a+9,7,12.9,h.trim,h.ln);for(let r=0;r<2;r++)for(let i=0;i<4;i++)win(a+1.3+i*2.1,1.2+r*2.7,1.15,1.9,12.95,h);for(let i=0;i<9;i++)line3([[a,.5+i*.7,12.98],[a+9,.5+i*.7,12.98]],h.sd,2);const dx=s*8;rect(dx-1,7,dx+1,8.2,12.8,h.wall,h.ln);poly3(archPts(dx,8.2,2.2,1.5,12.8),h.acc,h.ln,4);line3([[dx,9.7,12.8],[dx,10.6,12.8]],h.ln,5)}
  box(-4,0,4,9.4,10,16,h.wall,h.sd,h.sd,h.ln);for(let i=0;i<13;i++)line3([[-4,.6+i*.7,9.99],[4,.6+i*.7,9.99]],h.sd,2);rect(-4.25,9.2,4.25,9.8,9.8,h.trim,h.ln);rect(-4.25,6.0,4.25,6.25,9.9,h.trim,h.ln);for(const x of[-2.9,-1.45,0,1.45,2.9])win(x,6.7,.95,2.0,9.95,h);for(const x of[-3.4,3.4])win(x,1.6,.9,2.6,9.95,h);
  // dome
@@ -21,16 +21,16 @@ function campus(h,t,sign='UNIVERSITY'){sky(h,t);floor(h);cam.p[2]+=3;
  poly3([[-3.4,5.7,8.8],[3.4,5.7,8.8],[0,7.2,8.8]],h.wall,h.ln,5);poly3([[-2.3,5.9,8.78],[2.3,5.9,8.78],[0,6.9,8.78]],h.acc,h.ln,3);
  for(const x of[-5.2,5.2,-7.2,7.2])ashoka(x,8,6.4,h,t);for(const x of[-4.6,4.6])ashoka(x,5,4.6,h,t);cam.p[2]-=3;bunting(h,t)}
 function bunting(h,t){for(const[z,y]of[[6.5,5.4],[3.4,4.3]]){const q=u=>[mix(-4.6,4.6,u),y-Math.sin(u*Math.PI)*.8+Math.sin(t*3+u*8)*.05,z];const L_=[];for(let i=0;i<=20;i++)L_.push(q(i/20));line3(L_,h.ln,3);for(let i=0;i<18;i++){const a=q((i+.15)/18),b=q((i+.85)/18);if(h==NIGHT){const p=pr([(a[0]+b[0])/2,a[1]-.1,z]);X.fillStyle=[C.y,C.w,C.p][i%3];X.globalAlpha=.6+.4*Math.sin(t*12.56+i*2);X.beginPath();X.arc(p[0],p[1],p[2]*.075,0,7);X.fill();X.globalAlpha=1}else poly3([a,b,[(a[0]+b[0])/2,(a[1]+b[1])/2-.42,z]],[C.r,C.b,C.w][i%3],C.k,2)}}}
-function burst(a,b,t,cx=W/2,cy=H*.52,n=14){X.fillStyle=a;X.fillRect(0,0,W,H);X.fillStyle=b;for(let i=0;i<n;i++){const q=i/n*Math.PI*2+t*.22,d=Math.PI/n;X.beginPath();X.moveTo(cx,cy);X.lineTo(cx+2400*Math.cos(q),cy+2400*Math.sin(q));X.lineTo(cx+2400*Math.cos(q+d),cy+2400*Math.sin(q+d));X.fill()}}
+function burst(a,b,t,cx=W/2,cy=H*.52,n=14){used('set burst');X.fillStyle=a;X.fillRect(0,0,W,H);X.fillStyle=b;for(let i=0;i<n;i++){const q=i/n*Math.PI*2+t*.22,d=Math.PI/n;X.beginPath();X.moveTo(cx,cy);X.lineTo(cx+2400*Math.cos(q),cy+2400*Math.sin(q));X.lineTo(cx+2400*Math.cos(q+d),cy+2400*Math.sin(q+d));X.fill()}}
 /** platform with a train; run = train x offset in metres */
-function station(t,run,sign='CITY CENTRE',sub=''){X.fillStyle=C.r;X.fillRect(0,0,W,H);
+function station(t,run,sign='CITY CENTRE',sub=''){used('set station');X.fillStyle=C.r;X.fillRect(0,0,W,H);
  for(let i=-8;i<9;i++)for(let j=0;j<5;j++)rect(i*1.2,j*1.1,i*1.2+1.2,j*1.1+1.1,7.5,(i+j)&1?C.r:C.R,null);
  const ox=run;for(let k=-3;k<4;k++){const x=k*7+ox;if(x<-16||x>16)continue;box(x,.1,x+6.8,3.9,3.4,6,C.w,'#CFC6E0','#CFC6E0',C.k,5);rect(x,.55,x+6.8,1.15,3.38,C.y,C.k,4);rect(x,3.35,x+6.8,3.6,3.38,C.y,C.k,3);for(const w of[.35,2.5,4.75]){rect(x+w,1.55,x+w+1.5,3.05,3.36,C.b,C.k,6);poly3([[x+w+.2,1.55,3.35],[x+w+.6,1.55,3.35],[x+w+1.2,3.05,3.35],[x+w+.8,3.05,3.35]],C.c)}rect(x+2.0,.3,x+2.42,3.2,3.35,'#CFC6E0',C.k,4);rect(x+4.1,.3,x+4.6,3.2,3.35,'#CFC6E0',C.k,4)}
  poly3([[-40,0,-4],[40,0,-4],[40,0,3.2],[-40,0,3.2]],C.b,C.k,4);poly3([[-40,0,2.2],[40,0,2.2],[40,0,2.75],[-40,0,2.75]],C.y,C.k,4);for(let i=-14;i<15;i++)line3([[i*.8,0,-3],[i*.8,0,2.2]],C.B,4);for(let j=-3;j<3;j++)line3([[-20,0,j*.8],[20,0,j*.8]],C.B,4);for(let i=-30;i<30;i++){const p=pr([i*.3,0,2.47]);X.fillStyle=C.k;X.beginPath();X.ellipse(p[0],p[1],p[2]*.05,p[2]*.018,0,0,7);X.fill()}
  for(const x of[-2.35,2.35]){rect(x-.28,0,x+.28,7,2.0,C.y,C.k,5);rect(x+.05,0,x+.28,7,1.98,C.k)}
  for(const x of[-1.3,1.3])line3([[x,3.72,1.8],[x,9,1.8]],C.k,8);rect(-1.75,2.92,1.75,3.75,1.8,C.k,C.k,8);rect(-1.68,3.0,1.68,3.68,1.78,C.y,C.k,4);text3(sign,0,sub?3.36:3.24,1.76,Math.min(.27,.27*17/sign.length),C.k);sub&&text3(sub,0,3.09,1.76,.21,C.r)}
 /** shop front with shelves and awning */
-function shop(t,sign='BOOKS'){X.fillStyle=C.p;X.fillRect(0,0,W,H);floor({f1:C.b,f2:C.w},-6,6,-3,4);box(-3.2,0,3.2,5.4,4,6,C.y,C.Y,C.Y,C.k,5);rect(-2.7,1.2,2.7,3.6,3.98,C.b,C.k,8);
+function shop(t,sign='BOOKS'){used('set shop');X.fillStyle=C.p;X.fillRect(0,0,W,H);floor({f1:C.b,f2:C.w},-6,6,-3,4);box(-3.2,0,3.2,5.4,4,6,C.y,C.Y,C.Y,C.k,5);rect(-2.7,1.2,2.7,3.6,3.98,C.b,C.k,8);
  for(let s=0;s<3;s++){const y=1.25+s*.8;rect(-2.7,y-.06,2.7,y,3.95,C.k);for(let i=0;i<15;i++){const h=.42+.2*hash(i+s*31),x=-2.55+i*.35;if(i%5==3)continue;rect(x,y,x+.27,y+h,3.94,[C.r,C.w,C.y,C.k,C.p][(i*3+s)%5],C.k,3);rect(x+.05,y+h*.6,x+.22,y+h*.75,3.93,[C.w,C.b,C.k,C.y,C.b][(i*3+s)%5])}}
  for(let i=0;i<9;i++){const x=-3.4+i*.755;poly3([[x,4.3,3.9],[x+.755,4.3,3.9],[x+.755,3.5,2.6],[x,3.5,2.6]],i%2?C.w:C.r,C.k,4);poly3([[x,3.5,2.6],[x+.755,3.5,2.6],[x+.6,3.22,2.6],[x+.15,3.22,2.6]],i%2?C.w:C.r,C.k,4)}
  rect(-2.9,4.45,2.9,5.25,3.9,C.k,C.k,6);text3(sign,0,4.68,3.88,Math.min(.5,.5*21/sign.length),C.y);box(-3,0,3,1.05,3.2,3.9,C.r,C.R,C.w,C.k,5);for(let i=0;i<7;i++){const x=-2.3+i*.75;rect(x,1.05,x+.2,1.36,3.3,i%2?C.Y:C.w,C.k,3)}}
@@ -38,7 +38,7 @@ function confetti(t,n=70,c=[C.r,C.y,C.b,C.w,C.p]){for(let i=0;i<n;i++){const s=.
 function ring(p,u,c=C.y){if(!p||u<=0||u>=1)return;X.lineWidth=20*(1-u);X.strokeStyle=c;X.beginPath();X.arc(p[0],p[1],60+out(u)*300,0,7);X.stroke()}
 const ground=(c=C.b,z=3)=>poly3([[-40,0,-4],[40,0,-4],[40,0,z],[-40,0,z]],c,C.k,5);
 /** bedroom / office: wall, window, desk, shelf, lamp. night=1 turns the lamp on */
-function room(t,{wall=C.p,floorC=C.b,night=0}={}){X.fillStyle=night?C.B:wall;X.fillRect(0,0,W,H);floor({f1:floorC,f2:night?C.k:C.w},-7,7,-3,4);
+function room(t,{wall=C.p,floorC=C.b,night=0}={}){used('set room');X.fillStyle=night?C.B:wall;X.fillRect(0,0,W,H);floor({f1:floorC,f2:night?C.k:C.w},-7,7,-3,4);
  rect(-7,0,7,.28,4,C.w,C.k,4);rect(-2.5,1.7,-.5,3.7,3.98,night?C.k:C.c,C.k,9);if(night){const p=pr([-1.1,3.1,3.97]);X.fillStyle=C.w;X.beginPath();X.arc(p[0],p[1],p[2]*.28,0,7);X.fill()}else{const p=pr([-1.6,2.6,3.97]);cloud(p[0],p[1],p[2]*.4,C.w)}line3([[-1.5,1.7,3.96],[-1.5,3.7,3.96]],C.k,7);line3([[-2.5,2.7,3.96],[-.5,2.7,3.96]],C.k,7);
  for(const s of[-1,1])poly3([[-1.5+s*1.0,3.95,3.9],[-1.5+s*1.55,3.95,3.9],[-1.5+s*(1.45+.03*wob(t,.3)),1.3,3.9],[-1.5+s*1.05,1.3,3.9]],C.r,C.k,4);
  for(let r=0;r<2;r++){const y=2.35+r*.85;box(.5,y-.07,2.6,y,3.5,4,C.y,C.Y,C.y,C.k,4);for(let i=0;i<7;i++){const h=.38+.24*hash(i+r*9);rect(.6+i*.27,y,.82+i*.27,y+h,3.6,[C.r,C.b,C.w,C.k,C.p][(i+r*2)%5],C.k,3)}}
